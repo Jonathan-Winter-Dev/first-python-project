@@ -22,6 +22,10 @@ def get_product_sales(products, sales):
 
     return sales_report
 
+def sorted_by_sales(sale_data):
+    sorted_data = sorted(sale_data.items(), key=lambda x: x[1]["total_revenue"], reverse=True)
+    return sorted_data
+
 def main():
     if sys.argv[1] != "products.csv" or sys.argv[2] != "sales.csv":
         raise Exception("Correct arguments: products.csv sales.csv")
@@ -30,6 +34,8 @@ def main():
 
     sales_report = get_product_sales(products, sales)
 
-    print(sales_report)
+    sorted_sales = sorted_by_sales(sales_report)
 
+    for product_id, product in sorted_sales:
+        print(product_id, product["name"], product["total_revenue"])
 main()
