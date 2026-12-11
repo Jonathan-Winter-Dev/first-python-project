@@ -1,4 +1,5 @@
 import requests
+import csv
 
 api_url = "https://fakestoreapi.com/products"
 
@@ -26,8 +27,12 @@ data = get_products()
 
 product_list = create_products(data)
 
-print(vars(product_list[0]))
-
+with open("output.csv", "w", newline="") as csvfile:
+    fieldnames = ["product_id", "title", "description", "price"]
+    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+    writer.writeheader()
+    for product in product_list:
+        writer.writerow(vars(product))
 
 # make api call
 # handle bad calls
