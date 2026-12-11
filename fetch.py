@@ -18,7 +18,7 @@ def create_products(data):
 
 def write_csv(data, file_name):
     with open(file_name, "w", newline="") as csvfile:
-        fieldnames = ["product_id", "title", "description", "price"]
+        fieldnames = ["product_id",  *next(iter(data.values())).keys()]
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
         for id, product in data.items():
@@ -46,7 +46,7 @@ def find_price_diffs(list_one, list_two):
     matches = {}
     for key, item in list_one.items():
         if key in list_two and float(list_one[key]["price"]) != float(list_two[key]):
-            matches[key] = item
+            matches[key] = item.copy()
             matches[key]["new_price"] = list_two[key]
     return matches
 
@@ -59,11 +59,11 @@ def main():
 
     data = read_csv("./comparison.csv")
 
-    matches = find_id_match(product_list, data)
+    # matches = find_id_match(product_list, data)
 
-    print(find_price_diffs(product_list, data))
+    matches = find_price_diffs(product_list, data)
 
-    # write_csv(matches, "./comparison-result.csv")
+    write_csv(matches, "./comparison-result.csv")
 
 main()
 
