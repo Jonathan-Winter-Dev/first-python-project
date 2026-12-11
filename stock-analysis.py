@@ -1,25 +1,35 @@
 import csv
 import sys
+import copy
 
 def read_csv(file_path):
-    data = []
+    data = {}
     with open(file_path, newline="") as csvfile:
         reader = csv.DictReader(csvfile)
         for row in reader:
-            data.append(row)
+            data[list(row.values())[0]] = row.copy()
     return data
 
+def get_product_sales(products, sales):
+    sales_report = copy.deepcopy(products)
+    for sale in sales.values():
+        price_of_sale = float(products[sale["product_id"]]["price"]) * int(sale["quantity"])
+        sales_report[sale["product_id"]].setdefault("total_revenue", 0)
+        sales_report[sale["product_id"]]["total_revenue"] += price_of_sale  
 
+        sales_report[sale["product_id"]].setdefault("quantity_sold", 0)
+        sales_report[sale["product_id"]]["quantity_sold"] +=  int(sale["quantity"])
 
-    
+    return sales_report
+
 def main():
     if sys.argv[1] != "products.csv" or sys.argv[2] != "sales.csv":
         raise Exception("Correct arguments: products.csv sales.csv")
     products = read_csv(sys.argv[1])
     sales = read_csv(sys.argv[2])
 
+    sales_report = get_product_sales(products, sales)
 
-
-    print(sales)
+    print(sales_report)
 
 main()
