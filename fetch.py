@@ -9,10 +9,10 @@ def get_products():
     return response.json()
 
 def create_products(data):
-    products = []
+    products = {}
 
     for product in data:
-        products.append({"product_id": product["id"], "title": product["title"], "description": product["description"], "price": product["price"]})
+        products.update({str(product["id"]): {"title": product["title"], "description": product["description"], "price": product["price"]}})
 
     return products
 
@@ -21,16 +21,27 @@ def write_csv(data):
         fieldnames = ["product_id", "title", "description", "price"]
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         writer.writeheader()
-        for product in data:
-            writer.writerow(product)
+        for id, product in data.items():
+            writer.writerow({
+                "product_id": id,
+                **product
+            })
 
 def read_csv(file_path):
     data = []
     with open(file_path) as csvfile:
-        reader = csv.DictReader(csvfile, )
+        reader = csv.DictReader(csvfile)
         for row in reader:
             data.append(row)
     return data
+
+def find_matches(list_one, list_two):
+    matches = []
+    for item_one in list_one:
+        for item_two in list_two:
+            if item_one["product_id"] == item_two["product_id"]:
+                matches.append(item_one)
+    return matches
 
 def main():
     data = get_products()
@@ -39,9 +50,11 @@ def main():
 
     write_csv(product_list)
 
-    data = read_csv("./comparison.csv")
-    print(data)
+    # data = read_csv("./comparison.csv")
 
+    # matches = find_matches(product_list, data)
+
+    # print(matches)
 main()
 
 # make api call
