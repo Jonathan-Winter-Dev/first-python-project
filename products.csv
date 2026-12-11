@@ -1,0 +1,21 @@
+product_id,name,category,price,stock
+1,Backpack,Accessories,29.99,12
+2,T-Shirt,Clothing,14.99,4
+3,Coffee Table,Furniture,89.99,0
+4,Trainers,Footwear,54.99,8
+5,Hoodie,Clothing,34.99,2
+6,Desk Lamp,Home,19.99,15
+7,Jeans,Clothing,39.99,6
+8,Running Shoes,Footwear,64.99,3
+9,Bookshelf,Furniture,119.99,5
+10,Water Bottle,Accessories,12.99,22
+11,Winter Coat,Clothing,89.99,1
+12,Wall Clock,Home,24.99,0
+13,Laptop Bag,Accessories,44.99,7
+14,Sofa,Furniture,499.99,2
+15,Socks,Clothing,8.99,30
+16,Headphones,Electronics,79.99,9
+17,Keyboard,Electronics,49.99,4
+18,Mouse,Electronics,24.99,18
+19,Plant Pot,Home,14.99,11
+20,Scarf,Clothing,19.99,0
