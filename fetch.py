@@ -42,6 +42,14 @@ def find_id_match(list_one, list_two):
             matches[key] = item
     return matches
 
+def find_price_diffs(list_one, list_two):
+    matches = {}
+    for key, item in list_one.items():
+        if key in list_two and float(list_one[key]["price"]) != float(list_two[key]):
+            matches[key] = item
+            matches[key]["new_price"] = list_two[key]
+    return matches
+
 def main():
     data = get_products()
 
@@ -53,7 +61,9 @@ def main():
 
     matches = find_id_match(product_list, data)
 
-    write_csv(matches, "./comparison-result.csv")
+    print(find_price_diffs(product_list, data))
+
+    # write_csv(matches, "./comparison-result.csv")
 
 main()
 
