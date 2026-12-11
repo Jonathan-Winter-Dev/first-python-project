@@ -24,6 +24,13 @@ def write_csv(data):
         for product in data:
             writer.writerow(product)
 
+def read_csv(file_path):
+    data = []
+    with open(file_path) as csvfile:
+        reader = csv.DictReader(csvfile, )
+        for row in reader:
+            data.append(row)
+    return data
 
 def main():
     data = get_products()
@@ -32,6 +39,9 @@ def main():
 
     write_csv(product_list)
 
+    data = read_csv("./comparison.csv")
+    print(data)
+
 main()
 
 # make api call
@@ -39,4 +49,4 @@ main()
 # parse in to products class
 # write to csv
 # read a different csv
-# compare the two
+# compare the two and find differences
