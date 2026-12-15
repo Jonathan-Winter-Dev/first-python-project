@@ -26,6 +26,13 @@ def sorted_by_sales(sale_data):
     sorted_data = sorted(sale_data.items(), key=lambda x: x[1]["total_revenue"], reverse=True)
     return sorted_data
 
+def get_low_stock(stock_data):
+    low_stock = {}
+    for product_id, stock in stock_data.items():
+        if int(stock["stock"]) <= 3:
+            low_stock[product_id] = stock
+    return low_stock
+
 def main():
     if sys.argv[1] != "products.csv" or sys.argv[2] != "sales.csv":
         raise Exception("Correct arguments: products.csv sales.csv")
@@ -36,6 +43,12 @@ def main():
 
     sorted_sales = sorted_by_sales(sales_report)
 
-    for product_id, product in sorted_sales:
-        print(product_id, product["name"], product["total_revenue"])
+    low_stock = get_low_stock(products)
+
+    # for product_id, product in sorted_sales:
+        # print(product_id, product["name"], product["total_revenue"])
+
+    for product_id, product in low_stock.items():
+        print(product_id, product["name"], product["stock"])
+
 main()
